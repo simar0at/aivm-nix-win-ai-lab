@@ -9,6 +9,7 @@
   };
 
   environment.systemPackages = with pkgs; [
+    nix-ld
     jq
     python3
     htop
@@ -20,5 +21,10 @@
   virtualisation.podman.enable = true;
 
   services.envfs.enable = true;
+  
+  programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+    libgcc.lib
+  ];
 }
 
