@@ -9,7 +9,10 @@
     ./wsl-isolation-win-win-ai-lab.nix
     ./user-separation.nix
     ./login-win-win-ai-lab.nix
+    ./home-backup.nix
   ];
+
+  homeBackup.enable = true;
 
   wsl.enable = true;
 
