@@ -90,6 +90,11 @@ in
           status=1
           continue
         fi
+        if [ -n "''${seen[$target]+x}" ]; then
+          echo "ignoring $source for $target: overridden by a later line"
+          continue
+        fi
+        seen[$target]=1
         if mountpoint -q "$target"; then
           continue
         fi
