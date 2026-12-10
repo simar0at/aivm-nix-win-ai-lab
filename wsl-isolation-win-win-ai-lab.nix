@@ -18,9 +18,11 @@ let
   #   /mnt/aivm C:\Users\jane doe\aivm
   #   ro /mnt/c/Users/jane doe/.vscode/extensions C:\Users\jane doe\.vscode\extensions
   # The Windows path comes last and may contain spaces (as may the mount point).
-  # Read at boot, not at evaluation, so the config is identical on every host and
-  # /etc/nixos stays a plain checkout. Root-only: whatever it lists becomes visible
-  # to the agent (writable unless the line starts with "ro").
+  # If a mount point is listed more than once, its last line wins, so a folder can
+  # be re-pointed by appending a line. Read at boot, not at evaluation, so the
+  # config is identical on every host and /etc/nixos stays a plain checkout.
+  # Root-only: whatever it lists becomes visible to the agent (writable unless
+  # the line starts with "ro").
   mountList = "/var/lib/aivm/mounts";
 in
 {
@@ -62,12 +64,15 @@ in
     path = [ pkgs.util-linux pkgs.coreutils pkgs.gnused ];
     script = ''
       status=0
+      declare -A seen
       # Grammar: "<mount point> <Windows path>", or "ro <mount point> <Windows
       # path>" to mount the folder read-only for agent. " <letter>:\" cannot occur
       # inside a Windows path component, so it splits the line uniquely and both
       # fields may contain spaces. A UTF-8 BOM and trailing whitespace (CRs, spaces)
       # are stripped, in case the file was saved by a Windows editor or written by
-      # cmd, whose echo appends a space to every line inside a ( ) block.
+      # cmd, whose echo appends a space to every line inside a ( ) block. Read
+      # bottom-up and skip mount points already seen, so the last line per mount
+      # point wins and a folder can be re-pointed by appending a line.
       split='^(.*[^[:space:]])[[:space:]]+([A-Za-z]:\\.*)$'
       target_re='^/mnt/[A-Za-z0-9_-][A-Za-z0-9_. /-]*$'
       while IFS= read -r line; do
@@ -105,7 +110,7 @@ in
           echo "mounting $source at $target failed" >&2
           status=1
         fi
-      done < <(sed '1s/^\xEF\xBB\xBF//; s/[[:space:]]*$//' ${mountList})
+      done < <(sed '1s/^\xEF\xBB\xBF//; s/[[:space:]]*$//; $a\\' ${mountList} | tac)
       exit $status
     '';
   };
