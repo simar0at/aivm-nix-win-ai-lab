@@ -27,8 +27,15 @@ let
 in
 {
   wsl.defaultUser = user;
-
+  
+  # IMPORTANT!
+  # Never enable this! Agents can then create Windows programs
+  # anywhere they like within the VM and run them with the Windows
+  # user's privileges. They can then e. g. open other programs or
+  # act in any way the user can e. g. delete files.
   wsl.wslConf.interop.enabled = false;
+  # IMPORTANT!
+  
   wsl.wslConf.interop.appendWindowsPath = false;
   wsl.interop.register = false;
   wsl.interop.includePath = false;

@@ -23,6 +23,7 @@ in
     python3
     htop
     uv
+    pnpm_12
     nodejs
     distrobox
     nix-alien-pkgs.nix-alien
@@ -43,7 +44,9 @@ in
     flite.lib
     fontconfig.lib
     freetype.out
+    gdk-pixbuf.out
     glib.out
+    graphene.out
     gst_all_1.gst-plugins-bad.out
     gst_all_1.gst-plugins-base.out
     gst_all_1.gstreamer.out
@@ -64,26 +67,33 @@ in
     libgcrypt.lib
     libgpg-error.out
     libjpeg8.out
+    libpsl.out
     libopus.out
     libmanette.out
+    libnghttp2.lib
     libpng.out
+    libsecret.out
     libsoup_3.out
     libtasn1.out
     libwebp.out
     libx11.out
     libxcb.out
     libxcomposite.out
+    libxcursor.out
     libxdamage.out
     libxfixes.out
+    libxi.out
     libxkbcommon.out
     libxml2_13.out
     libxrandr.out
+    libxrender.out
     libxslt.out
     nspr.out
     nss.out
     pango.out
     sqlite.out
     systemd.out
+    vulkan-loader.out
     xorg_sys_opengl.out
     zlib.out
   ];
