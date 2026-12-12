@@ -24,10 +24,24 @@ in
     htop
     uv
     pnpm_12
-    nodejs
+    fnm
     distrobox
     nix-alien-pkgs.nix-alien
   ];
+
+  # No particular nodejs is pinned: fnm lets each user install the node version
+  # they need (e.g. `fnm install --lts`, or `fnm install` picking up a
+  # .node-version/.nvmrc file). The node binaries fnm downloads are unpatched
+  # and expect /lib64/ld-linux-x86-64.so.2, which programs.nix-ld below
+  # provides. `fnm env` is a no-op until a version is installed, so sourcing it
+  # unconditionally is safe.
+  environment.extraInit = ''
+    eval "$(${pkgs.fnm}/bin/fnm env --shell bash)"
+  '';
+
+  environment.interactiveShellInit = ''
+    eval "$(${pkgs.fnm}/bin/fnm env --use-on-cd --shell bash)"
+  '';
 
   virtualisation.podman.enable = true;
 

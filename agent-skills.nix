@@ -51,7 +51,10 @@ let
     - Privileges: agents run as the unprivileged user agent with no path to root. Root is
       only needed for the human when they ask for it: on Windows hosts wsl -d aivm -u root;
       on Linux hosts enter the VM and exit the first (agent) shell to land in a root shell.
-    - Default tools include uv, python, npm, podman and distrobox.
+    - Default tools include uv, python, podman and distrobox. Node is not pinned to a
+      particular version: install one with fnm (e.g. `fnm install --lts && fnm default
+      lts-latest`), which also provides npm; interactive shells pick up .node-version and
+      .nvmrc files automatically.
     - The VM rebuilds itself on every boot (nixos-rebuild switch from /etc/nixos). Live
       edits to /etc/nixos are root-only and experimental; permanent customization means
       forking the nix config repo (per variant) or this build repo and pointing the VM or
